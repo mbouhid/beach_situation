@@ -1,4 +1,5 @@
 import json
+import os
 import requests
 import pandas as pd
 
@@ -13,8 +14,13 @@ def get_weather(beach_name, lat, lon):
     #querystring = {"q":"41.51735867793759, -8.787637816243148"}
     querystring = {"q":lat_lon}
 
+    # The key comes from the environment, never from the code
+    api_key = os.environ.get("RAPIDAPI_KEY")
+    if not api_key:
+        raise RuntimeError("Set the RAPIDAPI_KEY environment variable with your RapidAPI key.")
+
     headers = {
-        "X-RapidAPI-Key": "b1f8269ad8msh8a7ba18e18ad63dp14f463jsn998121aa0db7",
+        "X-RapidAPI-Key": api_key,
         "X-RapidAPI-Host": "weatherapi-com.p.rapidapi.com"
     }
 

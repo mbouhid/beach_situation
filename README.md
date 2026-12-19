@@ -37,10 +37,16 @@ Python, Streamlit, pandas, Plotly, SQLite, Requests, WeatherAPI (RapidAPI).
 python -m venv venv
 venv\Scripts\activate        # Windows; on Linux/macOS: source venv/bin/activate
 pip install -r requirements.txt
-streamlit run index.py
 ```
 
-You need a RapidAPI key with access to WeatherAPI.com, set in `get_weather.py`.
+You need a RapidAPI key with access to WeatherAPI.com. Set it in the `RAPIDAPI_KEY`
+environment variable before starting the app:
+
+```bash
+set RAPIDAPI_KEY=your_key            # Windows (cmd); PowerShell: $env:RAPIDAPI_KEY="your_key"
+export RAPIDAPI_KEY=your_key         # Linux/macOS
+streamlit run index.py
+```
 
 ## Author
 
